@@ -357,15 +357,14 @@ class Library {
 
 	function deepCopyMaterial( src : h3d.mat.Material ) : h3d.mat.Material {
 		var m : h3d.mat.Material = Type.createEmptyInstance(Type.getClass(src));
-		@:bypassAccessor {
-			m.name = src.name;
-			m.model = src.model;
-			m.props = src.props;
-			m.blendMode = src.blendMode;
-			m.castShadows = src.castShadows;
-			m.receiveShadows = src.receiveShadows;
-			m.staticShadows = src.staticShadows;
-		}
+		m.name = src.name;
+		m.model = src.model;
+		// Haxe 4 needs the annotation on each assignment. Setters require the passes cloned below.
+		@:bypassAccessor m.props = src.props;
+		@:bypassAccessor m.blendMode = src.blendMode;
+		@:bypassAccessor m.castShadows = src.castShadows;
+		@:bypassAccessor m.receiveShadows = src.receiveShadows;
+		@:bypassAccessor m.staticShadows = src.staticShadows;
 		@:privateAccess {
 			var passes = src.getPasses();
 			for( p in passes )
