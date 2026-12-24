@@ -129,7 +129,9 @@ class Window {
 		var dxFlags = 0;
 		if (!fixed) dxFlags |= dx.Window.RESIZABLE;
 		if (hidden) dxFlags |= dx.Window.HIDDEN;
+		#if (hldx >= version("2.0.0"))
 		if (flags != null && flags.background) dxFlags |= dx.Window.NO_ACTIVATE;
+		#end
 		window = new dx.Window(title, width, height, dx.Window.CW_USEDEFAULT, dx.Window.CW_USEDEFAULT, dxFlags);
 		#end
 		WINDOWS.push(this);
