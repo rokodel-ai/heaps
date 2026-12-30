@@ -70,6 +70,8 @@ class Renderer extends h3d.scene.Renderer {
 	override function render() {
 		if( has("shadow") )
 			renderPass(shadow,get("shadow"));
+		else
+			shadow.syncGlobals(false);
 
 		if( has("depth") )
 			renderPass(depth,get("depth"));
